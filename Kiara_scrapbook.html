@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KIARA — 18 Years of Memories</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Rock+Salt&amp;family=Special+Elite&amp;family=Permanent+Marker&amp;display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #0d0a07;
+    --paper:     #f0ddb8;
+    --paper-dark:#d4b882;
+    --ink:       #1a0e05;
+    --red:       #7a1a1a;
+    --gold:      #b8860b;
+    --cream:     #e8d4a0;
+    --dim:       #a08060;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(ellipse at 15% 25%, rgba(80,25,5,0.25) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 75%, rgba(50,15,5,0.18) 0%, transparent 50%),
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.04) 3px, rgba(0,0,0,0.04) 4px);
+    color: var(--cream);
+    font-family: 'Special Elite', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");
+    opacity: 0.06;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    position: relative;
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(100,30,10,0.4) 0%, transparent 70%),
+      var(--bg);
+    border-bottom: 3px solid var(--red);
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(120,40,10,0.03) 10px, rgba(120,40,10,0.03) 11px);
+    pointer-events: none;
+  }
+
+  .scratch-line {
+    width: 80%;
+    max-width: 600px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--red), var(--gold), var(--red), transparent);
+    margin: 20px auto;
+    position: relative;
+  }
+
+  .main-title {
+    font-family: 'Rock Salt', cursive;
+    font-size: clamp(4rem, 15vw, 10rem);
+    color: var(--cream);
+    text-shadow:
+      0 0 30px rgba(184,134,11,0.6),
+      0 0 60px rgba(122,26,26,0.4),
+      4px 4px 0 rgba(0,0,0,0.8),
+      -1px -1px 0 rgba(80,30,5,0.5);
+    letter-spacing: 0.15em;
+    line-height: 1.1;
+    position: relative;
+  }
+
+  .subtitle {
+    font-family: 'Special Elite', serif;
+    font-size: clamp(1rem, 4vw, 1.8rem);
+    color: var(--gold);
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    margin: 10px 0;
+  }
+
+  .subtitle-small {
+    font-size: clamp(0.8rem, 2.5vw, 1.1rem);
+    color: var(--dim);
+    max-width: 500px;
+    line-height: 1.7;
+    font-style: italic;
+    margin: 16px auto;
+  }
+
+  .from-line {
+    font-family: 'Permanent Marker', cursive;
+    font-size: clamp(1.2rem, 4vw, 1.8rem);
+    color: var(--red);
+    margin-top: 30px;
+    transform: rotate(-2deg);
+    display: inline-block;
+  }
+
+  .cover-year {
+    font-size: 0.9rem;
+    letter-spacing: 0.5em;
+    color: rgba(200,160,80,0.5);
+    margin-top: 40px;
+    text-transform: uppercase;
+  }
+
+  /* ── TORN EDGE DIVIDER ── */
+  .torn-edge {
+    width: 100%;
+    height: 40px;
+    position: relative;
+    overflow: hidden;
+    margin: 0;
+  }
+  .torn-edge svg { display: block; width: 100%; height: 100%; }
+
+  /* ── CHAPTER SECTIONS ── */
+  .chapter {
+    padding: 60px 20px 80px;
+    position: relative;
+  }
+
+  .chapter:nth-child(odd)  { background: #110e0a; }
+  .chapter:nth-child(even) { background: #0e0b08; }
+
+  .chapter-header {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+  }
+
+  .chapter-num {
+    font-family: 'Special Elite', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.6em;
+    color: var(--red);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .chapter-title {
+    font-family: 'Rock Salt', cursive;
+    font-size: clamp(1.5rem, 5vw, 3rem);
+    color: var(--cream);
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.8), 0 0 20px rgba(184,134,11,0.3);
+    line-height: 1.2;
+  }
+
+  .year-tag {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 5px 20px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+
+  /* ── DAD NOTES ── */
+  .dad-note {
+    font-family: 'Permanent Marker', cursive;
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    color: rgba(224,196,128,0.75);
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 40px;
+    line-height: 1.8;
+    transform: rotate(-1deg);
+    padding: 10px;
+  }
+
+  /* ── PHOTO GRID ── */
+  .photo-grid {
+    column-count: 2;
+    column-gap: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 10px;
+  }
+
+  @media (min-width: 600px)  { .photo-grid { column-count: 3; } }
+  @media (min-width: 900px)  { .photo-grid { column-count: 4; } }
+  @media (min-width: 1200px) { .photo-grid { column-count: 5; } }
+
+  /* ── PHOTO CARD ── */
+  .pc {
+    break-inside: avoid;
+    display: block;
+    margin-bottom: 24px;
+    background: linear-gradient(160deg, #f5e8c8 0%, #e8d4a0 50%, #d8be88 100%);
+    padding: 10px 10px 36px;
+    box-shadow:
+      3px 3px 12px rgba(0,0,0,0.9),
+      -1px -1px 4px rgba(0,0,0,0.5),
+      inset 0 0 0 1px rgba(0,0,0,0.08);
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .pc:hover {
+    transform: scale(1.04) rotate(0deg) !important;
+    box-shadow:
+      6px 8px 24px rgba(0,0,0,0.95),
+      0 0 20px rgba(184,134,11,0.25);
+    z-index: 10;
+  }
+
+  /* Rotations via nth-child */
+  .pc:nth-child(5n+1) { transform: rotate(-3deg); }
+  .pc:nth-child(5n+2) { transform: rotate(2.5deg); }
+  .pc:nth-child(5n+3) { transform: rotate(-1.5deg); }
+  .pc:nth-child(5n+4) { transform: rotate(3.5deg); }
+  .pc:nth-child(5n)   { transform: rotate(-2deg); }
+
+  /* Tape strip */
+  .pc::before {
+    content: '';
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 55px;
+    height: 26px;
+    background: rgba(255,240,190,0.55);
+    border: 1px solid rgba(180,150,80,0.35);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    z-index: 2;
+  }
+
+  /* Alternate tape positions */
+  .pc:nth-child(3n+2)::before { left: 25%; top: -12px; transform: rotate(12deg); }
+  .pc:nth-child(3n)::before   { left: 70%; top: -13px; transform: rotate(-8deg); }
+
+  .pc img {
+    width: 100%;
+    display: block;
+    filter: sepia(12%) contrast(1.05) brightness(0.97);
+    object-fit: cover;
+  }
+
+  .caption {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 0.78rem;
+    color: rgba(26,14,5,0.75);
+    text-align: center;
+    padding: 6px 6px 2px;
+    min-height: 30px;
+    outline: none;
+    cursor: text;
+    line-height: 1.5;
+    word-break: break-word;
+  }
+
+  .caption:empty::before {
+    content: attr(data-placeholder);
+    color: rgba(26,14,5,0.22);
+    font-style: italic;
+    pointer-events: none;
+  }
+
+  .caption:focus {
+    background: rgba(255,255,255,0.18);
+    border-radius: 2px;
+  }
+
+  /* Aged corner wear */
+  .pc::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 0% 0%, rgba(100,60,20,0.12) 0%, transparent 30%),
+      radial-gradient(circle at 100% 100%, rgba(80,50,15,0.1) 0%, transparent 25%);
+    pointer-events: none;
+  }
+
+  /* ── VIDEO GRID ── */
+  .video-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .vc {
+    background: linear-gradient(160deg, #f0ddb8, #d8be88);
+    padding: 12px 12px 42px;
+    box-shadow: 3px 3px 16px rgba(0,0,0,0.9);
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .vc::before {
+    content: '';
+    position: absolute;
+    top: -14px; left: 50%;
+    transform: translateX(-50%);
+    width: 60px; height: 26px;
+    background: rgba(255,240,190,0.55);
+    border: 1px solid rgba(180,150,80,0.35);
+  }
+
+  .vc video {
+    width: 100%;
+    display: block;
+    filter: sepia(8%);
+  }
+
+  .vc-label {
+    position: absolute;
+    bottom: 8px; left: 0; right: 0;
+    text-align: center;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 0.85rem;
+    color: var(--ink);
+    opacity: 0.7;
+  }
+
+  /* ── SECTION STAMP ── */
+  .stamp {
+    display: inline-block;
+    border: 3px solid var(--red);
+    padding: 6px 18px;
+    color: var(--red);
+    font-family: 'Special Elite', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    transform: rotate(-2deg);
+    margin-bottom: 20px;
+    box-shadow: inset 0 0 0 1px var(--red), 2px 2px 0 rgba(0,0,0,0.5);
+    opacity: 0.85;
+  }
+
+  /* ── CLOSING ── */
+  .closing {
+    padding: 80px 20px 120px;
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 50%, rgba(100,30,10,0.3) 0%, var(--bg) 70%);
+    border-top: 2px solid var(--red);
+  }
+
+  .closing-title {
+    font-family: 'Rock Salt', cursive;
+    font-size: clamp(1.2rem, 5vw, 2.5rem);
+    color: var(--gold);
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.8), 0 0 30px rgba(184,134,11,0.5);
+    margin-bottom: 40px;
+  }
+
+  .closing-note {
+    font-family: 'Permanent Marker', cursive;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    color: var(--cream);
+    max-width: 680px;
+    margin: 0 auto;
+    line-height: 2;
+    opacity: 0.9;
+  }
+
+  .closing-sig {
+    font-family: 'Permanent Marker', cursive;
+    font-size: clamp(1.4rem, 5vw, 2.2rem);
+    color: var(--red);
+    margin-top: 40px;
+    transform: rotate(-3deg);
+    display: inline-block;
+  }
+
+  /* ── LIGHTBOX ── */
+  #lb {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  #lb.open { display: flex; }
+
+  #lb-img {
+    max-width: 92vw;
+    max-height: 88vh;
+    object-fit: contain;
+    box-shadow: 0 0 60px rgba(0,0,0,1);
+    filter: sepia(10%) contrast(1.05);
+  }
+
+  #lb-close {
+    position: fixed;
+    top: 20px; right: 28px;
+    background: none;
+    border: 2px solid var(--cream);
+    color: var(--cream);
+    font-size: 1.6rem;
+    width: 44px; height: 44px;
+    cursor: pointer;
+    font-family: sans-serif;
+    line-height: 1;
+    border-radius: 2px;
+  }
+
+  #lb-close:hover { background: var(--red); border-color: var(--red); }
+
+  /* nav bar */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(10,7,4,0.95);
+    backdrop-filter: blur(4px);
+    border-bottom: 1px solid rgba(184,134,11,0.3);
+    padding: 10px 20px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nav a {
+    color: var(--dim);
+    text-decoration: none;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav a:hover { color: var(--gold); }
+
+  .bake-btn {
+    background: none;
+    border: 1px solid var(--red);
+    color: var(--red);
+    font-family: 'Special Elite', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .bake-btn:hover { background: var(--red); color: var(--cream); }
+
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover" id="top">
+  <div class="scratch-line"></div>
+  <h1 class="main-title">KIARA</h1>
+  <div class="scratch-line"></div>
+  <p class="subtitle">18 Years of You</p>
+  <p class="subtitle-small">A collection of moments, memories, chaos, laughter, and everything in between — all the stuff that made you, you.</p>
+  <div class="from-line">— from Dad, with love &amp; a little bit of noise</div>
+  <p class="cover-year">2008 &nbsp;·&nbsp; 2009 &nbsp;·&nbsp; 2010 &nbsp;·&nbsp; 2011 &nbsp;·&nbsp; 2012 &nbsp;·&nbsp; 2013 &nbsp;·&nbsp; 2014 &nbsp;·&nbsp; 2015 &nbsp;·&nbsp; 2016 &nbsp;·&nbsp; 2017 &nbsp;·&nbsp; 2018 &nbsp;·&nbsp; 2019 &nbsp;·&nbsp; 2020 &nbsp;·&nbsp; 2021 &nbsp;·&nbsp; 2022 &nbsp;·&nbsp; 2023 &nbsp;·&nbsp; 2024 &nbsp;·&nbsp; 2025 &nbsp;·&nbsp; 2026</p>
+</section>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#ch1">Tiny Years</a>
+  <a href="#ch2">Growing Wild</a>
+  <a href="#ch3">Figuring it out</a>
+  <a href="#ch4">Becoming You</a>
+  <a href="#ch5">Teen Chaos</a>
+  <a href="#ch6">Your Own Terms</a>
+  <a href="#ch7">18 &amp; Fearless</a>
+  <a href="#reels">The Reels</a>
+  <a href="#closing">The Note</a>
+  
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CHAPTER 1 — 2011–2013 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch1">
+  <div class="chapter-header">
+    <span class="chapter-num">Chapter One</span>
+    <h2 class="chapter-title">The Tiny Years</h2>
+    <div class="year-tag">2011 — 2013</div>
+  </div>
+  <div class="dad-note">
+    Small human. Massive personality.<br>Already running the show before you could tie your shoes.
+  </div>
+  <div class="photo-grid">
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/2011-09-22%2006.17.47.jpg" loading="lazy" alt="Sept 2011"><div class="caption" style="cursor: default;">Your first pose</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/2011-09-23%2018.26.36.jpg" loading="lazy" alt="Sept 2011"><div class="caption" style="cursor: default;">Carpe Diam</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20130605_194838(0).jpg" loading="lazy" alt="June 2013"><div class="caption" style="cursor: default;">Art</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20130615_090946.jpg" loading="lazy" alt="June 2013"><div class="caption" style="cursor: default;">..more posing</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20130623_174736.jpg" loading="lazy" alt="June 2013"><div class="caption" style="cursor: default;">Pretty dress</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20130629_074204.jpg" loading="lazy" alt="June 2013"><div class="caption" style="cursor: default;">Getting good at posing</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20130714_074505.jpg" loading="lazy" alt="July 2013"><div class="caption" style="cursor: default;">Loving bed time - in our bed</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20130809_133335.jpg" loading="lazy" alt="Aug 2013"><div class="caption" style="cursor: default;">Smile</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20130810_132954.jpg" loading="lazy" alt="Aug 2013"><div class="caption" style="cursor: default;">Drakensberg</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20130810_133821.jpg" loading="lazy" alt="Aug 2013"><div class="caption" style="cursor: default;">Had to hold you back for a photo</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20130810_150800.jpg" loading="lazy" alt="Aug 2013"><div class="caption" style="cursor: default;">Drakensberg</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20130811_081838.jpg" loading="lazy" alt="Aug 2013"><div class="caption" style="cursor: default;">Drakensberg</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20130813_192717-MIX.jpg" loading="lazy" alt="Aug 2013"><div class="caption" style="cursor: default;">first makeup</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20130818_082625.jpg" loading="lazy" alt="Aug 2013"><div class="caption" style="cursor: default;">Staring into the sun</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20130808_164542.jpg" loading="lazy" alt="Aug 2013"><div class="caption" style="cursor: default;">Ouma</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20130817_180347.jpg" loading="lazy" alt="Aug 2013"><div class="caption" style="cursor: default;">You were never afraid of hights</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20130829_165605.jpg" loading="lazy" alt="Aug 2013"><div class="caption" style="cursor: default;">You loved this dress, because it twirled</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20130829_165617.jpg" loading="lazy" alt="Aug 2013"><div class="caption" style="cursor: default;">Twirling</div></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CHAPTER 2 — 2014–2015 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch2">
+  <div class="chapter-header">
+    <span class="chapter-num">Chapter Two</span>
+    <h2 class="chapter-title">Growing Wild</h2>
+    <div class="year-tag">2014 — 2015</div>
+  </div>
+  <div class="dad-note">
+    Every single photo, you're either climbing something<br>or grinning like you just got away with something. Usually both.
+  </div>
+  <div class="photo-grid">
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/IMG_20140718_174843.jpg" loading="lazy" alt="July 2014"><div class="caption" style="cursor: default;">Art</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/IMG_20140829_182633.jpg" loading="lazy" alt="Aug 2014"><div class="caption" style="cursor: default;">the first bowling</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/IMG_20141025_105407.jpg" loading="lazy" alt="Oct 2014"><div class="caption" style="cursor: default;">Pre Premary</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/IMG_20141030_194824.jpg" loading="lazy" alt="Oct 2014"><div class="caption" style="cursor: default;">Halloween</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/IMG_20141106_181654.jpg" loading="lazy" alt="Nov 2014"><div class="caption" style="cursor: default;"></div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/IMG_20141106_182455.jpg" loading="lazy" alt="Nov 2014"><div class="caption" style="cursor: default;">Primary school</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/IMG_20141116_153354.jpg" loading="lazy" alt="Nov 2014"><div class="caption" style="cursor: default;">You loved it from a young age</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/IMG_20141129_095518.jpg" loading="lazy" alt="Nov 2014"><div class="caption" style="cursor: default;">More posing</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/IMG_20141225_090746.jpg" loading="lazy" alt="Dec 2014"><div class="caption" style="cursor: default;">Christmas</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/IMG_20141225_090750.jpg" loading="lazy" alt="Dec 2014"><div class="caption" style="cursor: default;">Christmas</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/IMG_20141229_083027.jpg" loading="lazy" alt="Dec 2014"><div class="caption" style="cursor: default;">Finger Ninja</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/IMG_20150111_112418.jpg" loading="lazy" alt="Jan 2015"><div class="caption" style="cursor: default;">The start of the teeth</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/IMG_20150318_182702.jpg" loading="lazy" alt="Mar 2015"><div class="caption" style="cursor: default;">Face art</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/IMG_20150325_063551.jpg" loading="lazy" alt="Mar 2015"><div class="caption" style="cursor: default;">More hair</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/IMG_20150517_122448.jpg" loading="lazy" alt="May 2015"><div class="caption" style="cursor: default;">Happy</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/IMG_20150517_123122.jpg" loading="lazy" alt="May 2015"><div class="caption" style="cursor: default;">Your first piercings</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/IMG_20150517_123231.jpg" loading="lazy" alt="May 2015"><div class="caption" style="cursor: default;">after piercing</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/IMG_20150523_170053.jpg" loading="lazy" alt="May 2015"><div class="caption" style="cursor: default;">Tannie K</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/IMG_20150623_181141.jpg" loading="lazy" alt="June 2015"><div class="caption" style="cursor: default;">More bed time</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20150708_180816.jpg" loading="lazy" alt="July 2015"><div class="caption" style="cursor: default;">Sleepy</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20150808_112840.jpg" loading="lazy" alt="Aug 2015"><div class="caption" style="cursor: default;">that face :-)</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20150810_170945.jpg" loading="lazy" alt="Aug 2015"><div class="caption" style="cursor: default;">Yup - we weren't ready for this one</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20150820_183608.jpg" loading="lazy" alt="Aug 2015"><div class="caption" style="cursor: default;">Ice cream</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20150907_195050.jpg" loading="lazy" alt="Sept 2015"><div class="caption" style="cursor: default;">There weren't many, but it happened</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20150912_141001.jpg" loading="lazy" alt="Sept 2015"><div class="caption" style="cursor: default;">Ouma Really loved you</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20150911_174330.jpg" loading="lazy" alt="Sept 2015"><div class="caption" style="cursor: default;">Comics - rain or shine</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20150913_105647.jpg" loading="lazy" alt="Sept 2015"><div class="caption" style="cursor: default;">You always lovedd hair do's</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/IMG-20151002-WA0000.jpg" loading="lazy" alt="Oct 2015"><div class="caption" style="cursor: default;">Primary school</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/IMG-20151212-WA0000.jpg" loading="lazy" alt="Dec 2015"><div class="caption" style="cursor: default;">You made this dress for Tannie K</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/IMG-20151217-WA0001.jpg" loading="lazy" alt="Dec 2015"><div class="caption" style="cursor: default;">Kiara found the filter</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20151222_150158.jpg" loading="lazy" alt="Dec 2015"><div class="caption" style="cursor: default;">RROARR!!</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20151220_122839.jpg" loading="lazy" alt="Dec 2015"><div class="caption" style="cursor: default;">The Artist</div></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CHAPTER 3 — 2016–2017 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch3">
+  <div class="chapter-header">
+    <span class="chapter-num">Chapter Three</span>
+    <h2 class="chapter-title">Figuring it out</h2>
+    <div class="year-tag">2016 — 2017</div>
+  </div>
+  <div class="dad-note">
+    You were figuring the world out.<br>Didn't always go smooth — but you never quit. That's my girl.
+  </div>
+  <div class="photo-grid">
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/IMG-20160116-WA0000.jpg" loading="lazy" alt="Jan 2016"><div class="caption" style="cursor: default;">PAR-TAY</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20160129_174419.jpg" loading="lazy" alt="Jan 2016"><div class="caption" style="cursor: default;"></div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/IMG-20160201-WA0000.jpg" loading="lazy" alt="Feb 2016"><div class="caption" style="cursor: default;">your Barbie phase</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20160213_102735.jpg" loading="lazy" alt="Feb 2016"><div class="caption" style="cursor: default;">Beautifull</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20160311_051156.jpg" loading="lazy" alt="Mar 2016"><div class="caption" style="cursor: default;">Passed out cold</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20160312_112258.jpg" loading="lazy" alt="Mar 2016"><div class="caption" style="cursor: default;">This was under the table</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/IMG-20160326-WA0001.jpg" loading="lazy" alt="Mar 2016"><div class="caption" style="cursor: default;">You &amp; Tatum</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20160327_110804.jpg" loading="lazy" alt="Mar 2016"><div class="caption" style="cursor: default;">Them Feet</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/IMG-20160405-WA0000.jpg" loading="lazy" alt="Apr 2016"><div class="caption" style="cursor: default;">Always finding doggos</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20160409_101900.jpg" loading="lazy" alt="Apr 2016"><div class="caption" style="cursor: default;">Smiles</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/IMG-20160506-WA0000.jpg" loading="lazy" alt="May 2016"><div class="caption" style="cursor: default;">In JHB - birthday</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20160513_215636.jpg" loading="lazy" alt="May 2016"><div class="caption" style="cursor: default;">more sleeping</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20160528_185748.jpg" loading="lazy" alt="May 2016"><div class="caption" style="cursor: default;">Your eyes match your dress</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20160603_151634.jpg" loading="lazy" alt="June 2016"><div class="caption" style="cursor: default;">Hospital</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20160604_090752.jpg" loading="lazy" alt="June 2016"><div class="caption" style="cursor: default;">Smiles in Hospital. That's my girl.</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20160606_122344.jpg" loading="lazy" alt="June 2016"><div class="caption" style="cursor: default;">More hospital</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20160607_131757.jpg" loading="lazy" alt="June 2016"><div class="caption" style="cursor: default;">More hospital</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20160608_105655.jpg" loading="lazy" alt="June 2016"><div class="caption" style="cursor: default;">Hallway Stalking</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20160619_132220.jpg" loading="lazy" alt="June 2016"><div class="caption" style="cursor: default;">Gangsta</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/IMG-20160629-WA0004.jpg" loading="lazy" alt="June 2016"><div class="caption" style="cursor: default;">Spot a cup o tea?</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/IMG-20160710-WA0001.jpeg" loading="lazy" alt="July 2016"><div class="caption" style="cursor: default;">Roxy's cage</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20160814_153045.jpg" loading="lazy" alt="Aug 2016"><div class="caption" style="cursor: default;">More Drama</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20160814_153049.jpg" loading="lazy" alt="Aug 2016"><div class="caption" style="cursor: default;">Happy</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/IMG-20160810-WA0000.jpg" loading="lazy" alt="Aug 2016"><div class="caption" style="cursor: default;">more smiles</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/IMG-20160811-WA0003.jpg" loading="lazy" alt="Aug 2016"><div class="caption" style="cursor: default;">Nice pose, but...</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/IMG-20160811-WA0004.jpg" loading="lazy" alt="Aug 2016"><div class="caption" style="cursor: default;">..couldn't keep a straight face</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20160911_105710.jpg" loading="lazy" alt="Sept 2016"><div class="caption" style="cursor: default;">Wimpy Wimpy Wimpy</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20160915_191718.jpg" loading="lazy" alt="Sept 2016"><div class="caption" style="cursor: default;">Roxy - the b17@#</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20161009_093539.jpg" loading="lazy" alt="Oct 2016"><div class="caption" style="cursor: default;">DR-AMA</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/IMG-20161009-WA0005.jpg" loading="lazy" alt="Oct 2016"><div class="caption" style="cursor: default;">Colour Run</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20161203_111257.jpg" loading="lazy" alt="Dec 2016"><div class="caption" style="cursor: default;">You loved face art</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20161203_133121.jpg" loading="lazy" alt="Dec 2016"><div class="caption" style="cursor: default;">Christmas</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20161218_094807.jpg" loading="lazy" alt="Dec 2016"><div class="caption" style="cursor: default;">Tatum</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/IMG-20161218-WA0000.jpg" loading="lazy" alt="Dec 2016"><div class="caption" style="cursor: default;">Beach bums</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20161224_142042.jpg" loading="lazy" alt="Dec 2016"><div class="caption" style="cursor: default;">Camping @ Voetplaat</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/IMG-20170124-WA0017.jpg" loading="lazy" alt="Jan 2017"><div class="caption" style="cursor: default;">My 40th</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20170209_181145.jpg" loading="lazy" alt="Feb 2017"><div class="caption" style="cursor: default;">oh-so-bored</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20170218_074733.jpg" loading="lazy" alt="Feb 2017"><div class="caption" style="cursor: default;">P U P P I E S</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/IMG-20170227-WA0004.jpg" loading="lazy" alt="Feb 2017"><div class="caption" style="cursor: default;">Happy birthday</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20170225_124334.jpg" loading="lazy" alt="Feb 2017"><div class="caption" style="cursor: default;">The Reading Started</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20170312_092036.jpg" loading="lazy" alt="Mar 2017"><div class="caption" style="cursor: default;">Daysie's puppies</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20170327_193631.jpg" loading="lazy" alt="Mar 2017"><div class="caption" style="cursor: default;">.. and the eyes started</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20170331_191239.jpg" loading="lazy" alt="Mar 2017"><div class="caption" style="cursor: default;">This was your idea - nice pic</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20170401_112758.jpg" loading="lazy" alt="Apr 2017"><div class="caption" style="cursor: default;">Smiles</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20170401_112810.jpg" loading="lazy" alt="Apr 2017"><div class="caption" style="cursor: default;">See?</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20170412_204009.jpg" loading="lazy" alt="Apr 2017"><div class="caption" style="cursor: default;">Kiara &amp; the filers</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20170423_154334.jpg" loading="lazy" alt="Apr 2017"><div class="caption" style="cursor: default;">Always loved Umdhloti</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20170428_145308.jpg" loading="lazy" alt="Apr 2017"><div class="caption" style="cursor: default;">you LOVED my office</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20170430_135036.jpg" loading="lazy" alt="Apr 2017"><div class="caption" style="cursor: default;">.. more posing</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20170505_174442.jpg" loading="lazy" alt="May 2017"><div class="caption" style="cursor: default;">Side Wayz</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20170505_174647.jpg" loading="lazy" alt="May 2017"><div class="caption" style="cursor: default;">Birthday Cake</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20170520_203104.jpg" loading="lazy" alt="May 2017"><div class="caption" style="cursor: default;">Party moments</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20170527_074156.jpg" loading="lazy" alt="May 2017"><div class="caption" style="cursor: default;">Netball</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20170527_084659.jpg" loading="lazy" alt="May 2017"><div class="caption" style="cursor: default;">Netball</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/IMG-20170531-WA0033.jpg" loading="lazy" alt="May 2017"><div class="caption" style="cursor: default;">Ballet</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/IMG-20170531-WA0038.jpg" loading="lazy" alt="May 2017"><div class="caption" style="cursor: default;">Remember Ballet?</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20170604_185358.jpg" loading="lazy" alt="June 2017"><div class="caption" style="cursor: default;">NAndos</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20170618_133109.jpg" loading="lazy" alt="June 2017"><div class="caption" style="cursor: default;">Smiles</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20170616_151303.jpg" loading="lazy" alt="June 2017"><div class="caption" style="cursor: default;">First Rugby</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20170616_153758.jpg" loading="lazy" alt="June 2017"><div class="caption" style="cursor: default;">Rugby</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20170616_154034.jpg" loading="lazy" alt="June 2017"><div class="caption" style="cursor: default;">Rugy</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20170621_173554.jpg" loading="lazy" alt="June 2017"><div class="caption" style="cursor: default;">MMmmm</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20170624_093116.jpg" loading="lazy" alt="June 2017"><div class="caption" style="cursor: default;">Do the filters</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20170701_154854.jpg" loading="lazy" alt="July 2017"><div class="caption" style="cursor: default;">Drakensberg</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20170701_155138.jpg" loading="lazy" alt="July 2017"><div class="caption" style="cursor: default;">You can see how much I love you here</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20170701_155256.jpg" loading="lazy" alt="July 2017"><div class="caption" style="cursor: default;">We were on top of a climbing tack</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20170813_111243.jpg" loading="lazy" alt="Aug 2017"><div class="caption" style="cursor: default;">Smiles</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20170814_181207.jpg" loading="lazy" alt="Aug 2017"><div class="caption" style="cursor: default;">Comics posted your art</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20170826_150204.jpg" loading="lazy" alt="Aug 2017"><div class="caption" style="cursor: default;">More sleeping</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20170908_191009.jpg" loading="lazy" alt="Sept 2017"><div class="caption" style="cursor: default;">saspicias</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20170915_200921.jpg" loading="lazy" alt="Sept 2017"><div class="caption" style="cursor: default;">School</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20170921_155022.jpg" loading="lazy" alt="Sept 2017"><div class="caption" style="cursor: default;">Silly</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20171007_072034.jpg" loading="lazy" alt="Oct 2017"><div class="caption" style="cursor: default;">.. more sleeping</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20171103_202947.jpg" loading="lazy" alt="Nov 2017"><div class="caption" style="cursor: default;">The Lounge</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20171103_203350.jpg" loading="lazy" alt="Nov 2017"><div class="caption" style="cursor: default;">The Lounge</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20171103_214547.jpg" loading="lazy" alt="Nov 2017"><div class="caption" style="cursor: default;">First flights</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20171104_132145.jpg" loading="lazy" alt="Nov 2017"><div class="caption" style="cursor: default;">Ouma's house in Kempton</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/IMG-20171105-WA0005.jpeg" loading="lazy" alt="Nov 2017"><div class="caption" style="cursor: default;">First flight return</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/IMG-20171102-WA0011.jpg" loading="lazy" alt="Nov 2017"><div class="caption" style="cursor: default;">The CUTEST photo and pose</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/IMG-20171106-WA0007.jpg" loading="lazy" alt="Nov 2017"><div class="caption" style="cursor: default;">Family</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20171112_121748.jpg" loading="lazy" alt="Nov 2017"><div class="caption" style="cursor: default;">Botanical Gardens</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20171112_123158.jpg" loading="lazy" alt="Nov 2017"><div class="caption" style="cursor: default;">Botanical Gardens</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20171119_183703.jpg" loading="lazy" alt="Nov 2017"><div class="caption" style="cursor: default;">Kiara &amp; The filter</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20171125_110042.jpg" loading="lazy" alt="Nov 2017"><div class="caption" style="cursor: default;">Smiles &amp; Face Art</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20171125_132140.jpg" loading="lazy" alt="Nov 2017"><div class="caption" style="cursor: default;">This is where you got too old for this...</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20171130_104701.jpg" loading="lazy" alt="Nov 2017"><div class="caption" style="cursor: default;">SChool</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20171130_110712.jpg" loading="lazy" alt="Nov 2017"><div class="caption" style="cursor: default;">School</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20171130_110749.jpg" loading="lazy" alt="Nov 2017"><div class="caption" style="cursor: default;">School</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20171201_183123.jpg" loading="lazy" alt="Dec 2017"><div class="caption" style="cursor: default;">Movie at the park</div></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CHAPTER 4 — 2018–2019 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch4">
+  <div class="chapter-header">
+    <span class="chapter-num">Chapter Four</span>
+    <h2 class="chapter-title">Becoming You</h2>
+    <div class="year-tag">2018 — 2019</div>
+  </div>
+  <div class="dad-note">
+    This is when I started to see it — who you were becoming.<br>Couldn't have been prouder if I tried.
+  </div>
+  <div class="photo-grid">
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180117_065121.jpg" loading="lazy" alt="Jan 2018"><div class="caption" style="cursor: default;">School</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180302_173446.jpg" loading="lazy" alt="Mar 2018"><div class="caption" style="cursor: default;">Camping</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180309_200727.jpg" loading="lazy" alt="Mar 2018"><div class="caption" style="cursor: default;">First attempt</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180309_200752.jpg" loading="lazy" alt="Mar 2018"><div class="caption" style="cursor: default;">Nive Hat</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180329_105939.jpg" loading="lazy" alt="Mar 2018"><div class="caption" style="cursor: default;">Midlands</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180329_131900.jpg" loading="lazy" alt="Mar 2018"><div class="caption" style="cursor: default;">Midlands</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180407_114402.jpg" loading="lazy" alt="Apr 2018"><div class="caption" style="cursor: default;">Oupa</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180421_084622.jpg" loading="lazy" alt="Apr 2018"><div class="caption" style="cursor: default;">More Posing</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180421_084627.jpg" loading="lazy" alt="Apr 2018"><div class="caption" style="cursor: default;">and More</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180423_175018.jpg" loading="lazy" alt="Apr 2018"><div class="caption" style="cursor: default;">Achievements</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180429_095936.jpg" loading="lazy" alt="Apr 2018"><div class="caption" style="cursor: default;">St Lucia</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180505_110630.jpg" loading="lazy" alt="May 2018"><div class="caption" style="cursor: default;">Framed</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180505_120504.jpg" loading="lazy" alt="May 2018"><div class="caption" style="cursor: default;">Garden vibes</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180505_121533.jpg" loading="lazy" alt="May 2018"><div class="caption" style="cursor: default;">more smiles</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180506_131724.jpg" loading="lazy" alt="May 2018"><div class="caption" style="cursor: default;">more bowling</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180512_165812.jpg" loading="lazy" alt="May 2018"><div class="caption" style="cursor: default;">Kenny?</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20180518_172724.jpg" loading="lazy" alt="May 2018"><div class="caption" style="cursor: default;">More bored</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180518_190415.jpg" loading="lazy" alt="May 2018"><div class="caption" style="cursor: default;">DEAD - POOOOOL</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180518_191606.jpg" loading="lazy" alt="May 2018"><div class="caption" style="cursor: default;">Movies</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180518_192823.jpg" loading="lazy" alt="May 2018"><div class="caption" style="cursor: default;">3D movies</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180519_081451.jpg" loading="lazy" alt="May 2018"><div class="caption" style="cursor: default;">Attitude</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180520_135615.jpg" loading="lazy" alt="May 2018"><div class="caption" style="cursor: default;">Drakensberg</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180520_140511.jpg" loading="lazy" alt="May 2018"><div class="caption" style="cursor: default;">Botanical Gardens</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180615_110810.jpg" loading="lazy" alt="June 2018"><div class="caption" style="cursor: default;">Drama..</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180713_190343.jpg" loading="lazy" alt="July 2018"><div class="caption" style="cursor: default;">FOAM party</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180713_192106.jpg" loading="lazy" alt="July 2018"><div class="caption" style="cursor: default;">So much foam-o</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180728_121457.jpg" loading="lazy" alt="July 2018"><div class="caption" style="cursor: default;">Rock climbing. Remember your wall when you were 1 year old?</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180805_113740.jpg" loading="lazy" alt="Aug 2018"><div class="caption" style="cursor: default;">More Bunnies</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180811_165629.jpg" loading="lazy" alt="Aug 2018"><div class="caption" style="cursor: default;">Still not afraid</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180823_190730.jpg" loading="lazy" alt="Aug 2018"><div class="caption" style="cursor: default;">You caved off the room</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20180902_113039.jpg" loading="lazy" alt="Sept 2018"><div class="caption" style="cursor: default;">and more</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180916_092514.jpg" loading="lazy" alt="Sept 2018"><div class="caption" style="cursor: default;">The hair was hard..</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/IMG-20180922-WA0008.jpeg" loading="lazy" alt="Sept 2018"><div class="caption" style="cursor: default;">More poses</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180923_135557.jpg" loading="lazy" alt="Sept 2018"><div class="caption" style="cursor: default;">Boom-box-speaker vibes</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20180923_162309.jpg" loading="lazy" alt="Sept 2018"><div class="caption" style="cursor: default;">You photo bombed this</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20181103_172650.jpg" loading="lazy" alt="Nov 2018"><div class="caption" style="cursor: default;">Snake eyes</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20181201_095711.jpg" loading="lazy" alt="Dec 2018"><div class="caption" style="cursor: default;">Hiking</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20181207_180215.jpg" loading="lazy" alt="Dec 2018"><div class="caption" style="cursor: default;">Achievements</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20181208_084125.jpg" loading="lazy" alt="Dec 2018"><div class="caption" style="cursor: default;">You dared me</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20181219_104137.jpg" loading="lazy" alt="Dec 2018"><div class="caption" style="cursor: default;">Game of Chess?</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20181219_121416.jpg" loading="lazy" alt="Dec 2018"><div class="caption" style="cursor: default;">Always a rebel. this was&nbsp; h i g h&nbsp; up</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20181219_124745.jpg" loading="lazy" alt="Dec 2018"><div class="caption" style="cursor: default;">Even more posing</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20181219_130559.jpg" loading="lazy" alt="Dec 2018"><div class="caption" style="cursor: default;">I was more scared than you</div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20181220_130532.jpg" loading="lazy" alt="Dec 2018"><div class="caption" style="cursor: default;">Love you</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20181220_130542.jpg" loading="lazy" alt="Dec 2018"><div class="caption" style="cursor: default;"></div></div>
+    <div class="pc" onclick="lb(this)"><img src="Early%20years/20181227_154154.jpg" loading="lazy" alt="Dec 2018"><div class="caption" style="cursor: default;">Wild Coast</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20190104_153115.jpg" loading="lazy" alt="Jan 2019"><div class="caption" style="cursor: default;">Whiskers</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20190114_184112.jpg" loading="lazy" alt="Jan 2019"><div class="caption" style="cursor: default;">More hopital :-(</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20190114_190019.jpg" loading="lazy" alt="Jan 2019"><div class="caption" style="cursor: default;">and more hospital :-(</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20190122_190933.jpg" loading="lazy" alt="Jan 2019"><div class="caption" style="cursor: default;">Yup - the eyes</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20190127_111158.jpg" loading="lazy" alt="Jan 2019"><div class="caption" style="cursor: default;">Flying</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20190208_174736.jpg" loading="lazy" alt="Feb 2019"><div class="caption" style="cursor: default;">Model..</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20190208_174737.jpg" loading="lazy" alt="Feb 2019"><div class="caption" style="cursor: default;">and Pose</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20190210_144011.jpg" loading="lazy" alt="Feb 2019"><div class="caption" style="cursor: default;">bierhday vibes</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20190312_190517.jpg" loading="lazy" alt="Mar 2019"><div class="caption" style="cursor: default;">This was worth two shots</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20190312_190517%20(1).jpg" loading="lazy" alt="Mar 2019"><div class="caption" style="cursor: default;">Smiles</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20190420_114103.jpg" loading="lazy" alt="Apr 2019"><div class="caption" style="cursor: default;">Rock climber</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20190420_125007.jpg" loading="lazy" alt="Apr 2019"><div class="caption" style="cursor: default;">Drakensberg</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20190422_064024.jpg" loading="lazy" alt="Apr 2019"><div class="caption" style="cursor: default;">South Coast</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20190521_184632.jpg" loading="lazy" alt="May 2019"><div class="caption" style="cursor: default;">Dead-pooool</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20190607_122553.jpg" loading="lazy" alt="June 2019"><div class="caption" style="cursor: default;">Smiles</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20190616_175002.jpg" loading="lazy" alt="June 2019"><div class="caption" style="cursor: default;">Whiskers &amp; Willow</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20190629_181013.jpg" loading="lazy" alt="June 2019"><div class="caption" style="cursor: default;">Happy</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20190629_195815.jpg" loading="lazy" alt="June 2019"><div class="caption" style="cursor: default;">Sun Coast</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20190630_141853.jpg" loading="lazy" alt="June 2019"><div class="caption" style="cursor: default;">Loving nature</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20190630_142014.jpg" loading="lazy" alt="June 2019"><div class="caption" style="cursor: default;">Nature Hike</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20190920_133231.jpg" loading="lazy" alt="Sept 2019"><div class="caption" style="cursor: default;">Headphones</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20190920_133634.jpg" loading="lazy" alt="Sept 2019"><div class="caption" style="cursor: default;">more filter</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20190920_133649.jpg" loading="lazy" alt="Sept 2019"><div class="caption" style="cursor: default;">and more</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20190920_133742.jpg" loading="lazy" alt="Sept 2019"><div class="caption" style="cursor: default;">and even more</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20190921_153622.jpg" loading="lazy" alt="Sept 2019"><div class="caption" style="cursor: default;">Wild coast</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20190922_135742.jpg" loading="lazy" alt="Sept 2019"><div class="caption" style="cursor: default;">We had a braai here</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20191208_082952.jpg" loading="lazy" alt="Dec 2019"><div class="caption" style="cursor: default;">Whicksers</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20191219_191434.jpg" loading="lazy" alt="Dec 2019"><div class="caption" style="cursor: default;">Christmas</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20191219_202044.jpg" loading="lazy" alt="Dec 2019"><div class="caption" style="cursor: default;">Christmas</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20191223_150623.jpg" loading="lazy" alt="Dec 2019"><div class="caption" style="cursor: default;">Cruising</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20191224_223353.jpg" loading="lazy" alt="Dec 2019"><div class="caption" style="cursor: default;">Cruise</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20191224_223528.jpg" loading="lazy" alt="Dec 2019"><div class="caption" style="cursor: default;">More Cruise</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20191225_190230.jpg" loading="lazy" alt="Dec 2019"><div class="caption" style="cursor: default;">and even more cruise</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20191231_124445.jpg" loading="lazy" alt="Dec 2019"><div class="caption" style="cursor: default;">Oupa &amp; Ouma</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20191231_185307.jpg" loading="lazy" alt="Dec 2019"><div class="caption" style="cursor: default;">Fire child</div></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CHAPTER 5 — 2020–2021 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch5">
+  <div class="chapter-header">
+    <span class="chapter-num">Chapter Five</span>
+    <h2 class="chapter-title">Teenage Chaos</h2>
+    <div class="year-tag">2020 — 2021</div>
+  </div>
+  <div class="dad-note">
+    The world got weird. But you stayed solid.<br>Watched you grow up more in two years than most do in five.
+  </div>
+  <div class="photo-grid">
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20200113_193113.jpg" loading="lazy" alt="Jan 2020"><div class="caption" style="cursor: default;">Night vibes</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20200405_113520.jpg" loading="lazy" alt="Apr 2020"><div class="caption" style="cursor: default;">Willow</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20200411_180122.jpg" loading="lazy" alt="Apr 2020"><div class="caption" style="cursor: default;">NICE</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20200505_175740.jpg" loading="lazy" alt="May 2020"><div class="caption" style="cursor: default;">They were so cute</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20200620_095440.jpg" loading="lazy" alt="June 2020"><div class="caption" style="cursor: default;">and more bunny</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20200704_133024.jpg" loading="lazy" alt="July 2020"><div class="caption" style="cursor: default;">You caught this one</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20200704_172209.jpg" loading="lazy" alt="July 2020"><div class="caption" style="cursor: default;">Fishing</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20200705_073819.jpg" loading="lazy" alt="July 2020"><div class="caption" style="cursor: default;">Roar</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20200919_141646.jpg" loading="lazy" alt="Sept 2020"><div class="caption" style="cursor: default;">You took them to Starbucks</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20200920_191427.jpg" loading="lazy" alt="Sept 2020"><div class="caption" style="cursor: default;">Oupa &amp; Ouma</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20201017_144427.jpg" loading="lazy" alt="Oct 2020"><div class="caption" style="cursor: default;">This was when your tyre got flat</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20201031_093044.jpg" loading="lazy" alt="Oct 2020"><div class="caption" style="cursor: default;">Nice photo</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20201123_174220.jpg" loading="lazy" alt="Nov 2020"><div class="caption" style="cursor: default;">Umdhloti</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20201218_145233.jpg" loading="lazy" alt="Dec 2020"><div class="caption" style="cursor: default;">Wild Coast</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20201220_115649.jpg" loading="lazy" alt="Dec 2020"><div class="caption" style="cursor: default;">Wild Coast</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20201220_132147.jpg" loading="lazy" alt="Dec 2020"><div class="caption" style="cursor: default;">Wild Coast</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20201221_102726.jpg" loading="lazy" alt="Dec 2020"><div class="caption" style="cursor: default;">Wild Coast</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20210122_144423.jpg" loading="lazy" alt="Jan 2021"><div class="caption" style="cursor: default;">Picnic</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20210204_173059.jpg" loading="lazy" alt="Feb 2021"><div class="caption" style="cursor: default;">..always adventorous</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20210321_095443.jpg" loading="lazy" alt="Mar 2021"><div class="caption" style="cursor: default;">and the spoils</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20210321_162315.jpg" loading="lazy" alt="Mar 2021"><div class="caption" style="cursor: default;">St. Lucia</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20210402_165025.jpg" loading="lazy" alt="Apr 2021"><div class="caption" style="cursor: default;">You caught a frog.</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20210418_133146.jpg" loading="lazy" alt="Apr 2021"><div class="caption" style="cursor: default;">Trying not to laugh (Yes - I am funny)</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20210508_161304.jpg" loading="lazy" alt="May 2021"><div class="caption" style="cursor: default;">Oficially Teen</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20210808_122117.jpg" loading="lazy" alt="Aug 2021"><div class="caption" style="cursor: default;">Capetown</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20210809_120156.jpg" loading="lazy" alt="Aug 2021"><div class="caption" style="cursor: default;">You actually touched them</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20210924_134222.jpg" loading="lazy" alt="Sept 2021"><div class="caption" style="cursor: default;">more beach vibes</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20210926_093038.jpg" loading="lazy" alt="Sept 2021"><div class="caption" style="cursor: default;">Mtunzini</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20210928_132050.jpg" loading="lazy" alt="Sept 2021"><div class="caption" style="cursor: default;">Movie vibes</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20211016_130239.jpg" loading="lazy" alt="Oct 2021"><div class="caption" style="cursor: default;">I couldn't get the perfect photo of you</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20211031_104043.jpg" loading="lazy" alt="Oct 2021"><div class="caption" style="cursor: default;">How Even?</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20211226_100315.jpg" loading="lazy" alt="Dec 2021"><div class="caption" style="cursor: default;">this only took a 100 shots</div></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CHAPTER 6 — 2022–2023 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch6">
+  <div class="chapter-header">
+    <span class="chapter-num">Chapter Six</span>
+    <h2 class="chapter-title">Your Own Terms</h2>
+    <div class="year-tag">2022 — 2023</div>
+  </div>
+  <div class="dad-note">
+    Stopped asking permission and started making moves.<br>Yeah. I taught you that. You're welcome.
+  </div>
+  <div class="photo-grid">
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20220206_095959.jpg" loading="lazy" alt="Feb 2022"><div class="caption" style="cursor: default;">Growing up</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20220223_164825.jpg" loading="lazy" alt="Feb 2022"><div class="caption" style="cursor: default;">more eyes</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20220321_101045.jpg" loading="lazy" alt="Mar 2022"><div class="caption" style="cursor: default;">Sugar Rush</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20220326_113146.jpg" loading="lazy" alt="Mar 2022"><div class="caption" style="cursor: default;">Puppies</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20220326_113151.jpg" loading="lazy" alt="Mar 2022"><div class="caption" style="cursor: default;">Buksie</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20220326_120757.jpg" loading="lazy" alt="Mar 2022"><div class="caption" style="cursor: default;">Taller than Ouma</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20220326_173718.jpg" loading="lazy" alt="Mar 2022"><div class="caption" style="cursor: default;">WHAT WAS THAT?</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20220326_182704.jpg" loading="lazy" alt="Mar 2022"><div class="caption" style="cursor: default;">Oupa's palce</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20220327_115359.jpg" loading="lazy" alt="Mar 2022"><div class="caption" style="cursor: default;">Ouma Loved you so much</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20220415_090834.jpg" loading="lazy" alt="Apr 2022"><div class="caption" style="cursor: default;">St Lucia</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20220428_113733.jpg" loading="lazy" alt="Apr 2022"><div class="caption" style="cursor: default;">Mozambique puppy</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20220428_133930.jpg" loading="lazy" alt="Apr 2022"><div class="caption" style="cursor: default;">First Mozambique trip</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20220428_135337.jpg" loading="lazy" alt="Apr 2022"><div class="caption" style="cursor: default;">Moz Moz</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20220506_203629.jpg" loading="lazy" alt="May 2022"><div class="caption" style="cursor: default;">41?</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20220528_135604.jpg" loading="lazy" alt="May 2022"><div class="caption" style="cursor: default;">I see you</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20220616_140748(0).jpg" loading="lazy" alt="June 2022"><div class="caption" style="cursor: default;">They ate out of your hads</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20220722_204102.jpg" loading="lazy" alt="July 2022"><div class="caption" style="cursor: default;">My Glasses</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20220724_151636.jpg" loading="lazy" alt="July 2022"><div class="caption" style="cursor: default;">Oh no you didn't</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20221126_093258.jpg" loading="lazy" alt="Nov 2022"><div class="caption" style="cursor: default;">Yo YO YO</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20221227_081650.jpg" loading="lazy" alt="Dec 2022"><div class="caption" style="cursor: default;">Yo yo - on the way to Moz</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20230329_061212.jpg" loading="lazy" alt="Mar 2023"><div class="caption" style="cursor: default;">More flights</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20230421_121519.jpg" loading="lazy" alt="Apr 2023"><div class="caption" style="cursor: default;">Netball</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20230426_163410.jpg" loading="lazy" alt="Apr 2023"><div class="caption" style="cursor: default;">Smiles</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20230506_161423.jpg" loading="lazy" alt="May 2023"><div class="caption" style="cursor: default;">Go carts</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20230604_120847.jpg" loading="lazy" alt="June 2023"><div class="caption" style="cursor: default;">Hair do</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20230618_103858.jpg" loading="lazy" alt="June 2023"><div class="caption" style="cursor: default;">Smiles</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20230930_113612.jpg" loading="lazy" alt="Sept 2023"><div class="caption" style="cursor: default;">The day you got them</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20231030_185850.jpg" loading="lazy" alt="Oct 2023"><div class="caption" style="cursor: default;">Achivements</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20231123_185520.jpg" loading="lazy" alt="Nov 2023"><div class="caption" style="cursor: default;">The Love</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20231203_165044.jpg" loading="lazy" alt="Dec 2023"><div class="caption" style="cursor: default;">Beach doggo</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20231207_184752.jpg" loading="lazy" alt="Dec 2023"><div class="caption" style="cursor: default;">Par-tay</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20231217_192249.jpg" loading="lazy" alt="Dec 2023"><div class="caption" style="cursor: default;">More smiles</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20231218_115049.jpg" loading="lazy" alt="Dec 2023"><div class="caption" style="cursor: default;">Capewotn with Ouma</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20231219_092405.jpg" loading="lazy" alt="Dec 2023"><div class="caption" style="cursor: default;">Capetown</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20231219_094906.jpg" loading="lazy" alt="Dec 2023"><div class="caption" style="cursor: default;">Cape town</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20231222_151141.jpg" loading="lazy" alt="Dec 2023"><div class="caption" style="cursor: default;">Cape town</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20231223_185638.jpg" loading="lazy" alt="Dec 2023"><div class="caption" style="cursor: default;">Cape Town</div></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CHAPTER 7 — 2024 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch7">
+  <div class="chapter-header">
+    <span class="chapter-num">Chapter Seven</span>
+    <h2 class="chapter-title">Onto 18 and beyond</h2>
+    <div class="year-tag">2024</div>
+  </div>
+  <div class="dad-note">
+    The last chapter before you write the rest yourself.<br>I'll be in the front row if you let me. Always.
+  </div>
+  <div class="photo-grid">
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20240120_144221.jpg" loading="lazy" alt="Jan 2024"><div class="caption" style="cursor: default;">Simbithi</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20240223_192413.jpg" loading="lazy" alt="Feb 2024"><div class="caption" style="cursor: default;">St Lucia</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20240223_210311.jpg" loading="lazy" alt="Feb 2024"><div class="caption" style="cursor: default;">What a pose</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20240224_200115.jpg" loading="lazy" alt="Feb 2024"><div class="caption" style="cursor: default;">Not scared at all</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20240406_144038.jpg" loading="lazy" alt="Apr 2024"><div class="caption" style="cursor: default;">Wedding time</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20240504_172559.jpg" loading="lazy" alt="May 2024"><div class="caption" style="cursor: default;">16th</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20240504_172633.jpg" loading="lazy" alt="May 2024"><div class="caption" style="cursor: default;">17th</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/Screenshot_20240504_064038_Instagram.jpg" loading="lazy" alt="May 2024"><div class="caption" style="cursor: default;">Concentration</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20240524_070007.jpg" loading="lazy" alt="May 2024"><div class="caption" style="cursor: default;">ATTACK!!!!</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20240524_073246.jpg" loading="lazy" alt="May 2024"><div class="caption" style="cursor: default;">Simbithi</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20240630_122330.jpg" loading="lazy" alt="June 2024"><div class="caption" style="cursor: default;">AAARRHH</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20240704_112354.jpg" loading="lazy" alt="July 2024"><div class="caption" style="cursor: default;">You always loved the aquarium</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20240704_115824.jpg" loading="lazy" alt="July 2024"><div class="caption" style="cursor: default;">Aquarium</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20240713_105253.jpg" loading="lazy" alt="July 2024"><div class="caption" style="cursor: default;">Drakensberg</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20240727_120659.jpg" loading="lazy" alt="July 2024"><div class="caption" style="cursor: default;">WHOOOSH!!</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20240907_084826.jpg" loading="lazy" alt="Sept 2024"><div class="caption" style="cursor: default;">Netball</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20240917_185147.jpg" loading="lazy" alt="Sept 2024"><div class="caption" style="cursor: default;">You were awesome!</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20240927_174831.jpg" loading="lazy" alt="Sept 2024"><div class="caption" style="cursor: default;">Funeral</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20241117_083305.jpg" loading="lazy" alt="Nov 2024"><div class="caption" style="cursor: default;">Doggos</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20241121_185421.jpg" loading="lazy" alt="Nov 2024"><div class="caption" style="cursor: default;">New house</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20241203_190520_001.jpg" loading="lazy" alt="Dec 2024"><div class="caption" style="cursor: default;">Family at oom Paul's</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20241214_092549.jpg" loading="lazy" alt="Dec 2024"><div class="caption" style="cursor: default;">Selfie time</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20241215_110835.jpg" loading="lazy" alt="Dec 2024"><div class="caption" style="cursor: default;">Sani pass</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20241215_111728.jpg" loading="lazy" alt="Dec 2024"><div class="caption" style="cursor: default;">Sani Pass</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20241216_092737.jpg" loading="lazy" alt="Dec 2024"><div class="caption" style="cursor: default;">FINALLY</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20241216_092817.jpg" loading="lazy" alt="Dec 2024"><div class="caption" style="cursor: default;">These shots took forever to get right</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20241229_122340.jpg" loading="lazy" alt="Dec 2024"><div class="caption" style="cursor: default;">Caught the smallest fish</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/20241231_193312.jpg" loading="lazy" alt="Dec 2024"><div class="caption" style="cursor: default;">Simbithi</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/DSC_0284.JPG" loading="lazy" alt="2024"><div class="caption" style="cursor: default;">Pretty</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/DSC_0372.JPG" loading="lazy" alt="2024"><div class="caption" style="cursor: default;">our secret</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/DSC_0398.JPG" loading="lazy" alt="2024"><div class="caption" style="cursor: default;">Birthday party.. What's this one doing here?</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/DSC_0457.JPG" loading="lazy" alt="2024"><div class="caption" style="cursor: default;">Same as above - this belongs in the younger years.</div></div>
+    <div class="pc" onclick="lb(this)"><img src="The%20older%20Kiara/DSC_0470.JPG" loading="lazy" alt="2024"><div class="caption" style="cursor: default;">You almost burned down the house</div></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- THE REELS — VIDEOS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="chapter" id="reels">
+  <div class="chapter-header">
+    <span class="chapter-num">The Reels</span>
+    <h2 class="chapter-title">Moving Pictures</h2>
+    <div class="year-tag">2015 — 2017</div>
+  </div>
+  <div class="dad-note">
+    Because some moments are too alive to sit still in a photo.
+  </div>
+  <div class="video-grid">
+    <div class="vc">
+      <video controls="" preload="metadata">
+        <source src="Early%20years/VID-20150913-WA0000.mp4" type="video/mp4">
+        Your browser doesn't support HTML5 video.
+      </video>
+      <div class="vc-label">Sept 2015</div>
+    </div>
+    <div class="vc">
+      <video controls="" preload="metadata">
+        <source src="Early%20years/20150927_184022.mp4" type="video/mp4">
+        Your browser doesn't support HTML5 video.
+      </video>
+      <div class="vc-label">Sept 2015</div>
+    </div>
+    <div class="vc">
+      <video controls="" preload="metadata">
+        <source src="Early%20years/VID-20170512-WA0011.mp4" type="video/mp4">
+        Your browser doesn't support HTML5 video.
+      </video>
+      <div class="vc-label">May 2017</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CLOSING NOTE -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="closing" id="closing">
+  <div class="scratch-line"></div>
+  <h2 class="closing-title">To Kiara, on your 18th</h2>
+  <div class="scratch-line"></div>
+  <p class="closing-note">
+    I've watched you fall down and get back up more times than I can count.<br>
+    Watched you find your voice, your laugh, your fire.<br>
+    Every single one of these photos, I was right there — even when it didn't feel like it.<br><br>
+    You turned out better than anything I could've planned.<br>
+    And I'm not just saying that because I have to.<br>
+    I'm saying it because it's the truest thing I know.<br><br>
+    The Lord bless you and keep you, Kiara.<br>
+    May His face shine upon you and be gracious to you —<br>
+    in every room you walk into, every road you take from here.<br><br>
+    He knew you before I did. He has plans for you —<br>
+    plans for a future and a hope, not to harm you.<br>
+    <em style="font-size:0.85em; opacity:0.7;">— Jeremiah 29:11 &nbsp;·&nbsp; Numbers 6:24–25</em><br><br>
+    Walk in that, kid. I'll be praying every step of the way.
+  </p>
+  <div class="closing-sig">— Dad ♥</div>
+  <div class="scratch-line" style="margin-top: 60px;"></div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lb">
+  <button id="lb-close" onclick="closeLb()" title="Close">✕</button>
+  <img id="lb-img" src="" alt="Full size photo">
+</div>
+
+\n?/, '');
+
+    try {
+      const handle = await window.showSaveFilePicker({
+        suggestedName: 'scrapbook.html',
+        types: [{ description: 'HTML File', accept: { 'text/html': ['.html'] } }]
+      });
+      const w = await handle.createWritable();
+      await w.write(html);
+      await w.close();
+      alert('Done! Captions are baked in and editing is removed.');
+    } catch(e) {
+      if (e.name !== 'AbortError') alert('Save failed: ' + e.message);
+    }
+  }
+</script>
+<!-- EDITOR-END -->
+
+<script>
+  function lb(card) {
+    const img = card.querySelector('img');
+    document.getElementById('lb-img').src = img.src;
+    document.getElementById('lb').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLb() {
+    document.getElementById('lb').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('lb').addEventListener('click', function(e) {
+    if (e.target === this) closeLb();
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeLb();
+  });
+</script>
+
+
+
+</body></html>
